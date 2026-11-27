@@ -1,54 +1,39 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- * public int val;
- * public ListNode next;
- * public ListNode(int val=0, ListNode next=null) {
- * this.val = val;
- * this.next = next;
- * }
- * }
- */
-using System.Collections.Generic;
-using System.Linq;
-
-public class Solution {
-    public ListNode MergeTwoLists(ListNode list1, ListNode list2) {
-        // create a list of all numbers:
-        List<int> list = new List<int>();
-        ListNode current = list1;
-        ListNode next = list1;
-        while (next != null) {
-            current = next;
-            list.Add(current.val);
-            next = current.next;
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        if (list1 == null) {
+            return list2;
+        } else if (list2 == null) {
+            return list1;
         }
 
-        current = list2;
-        next = list2;
-        while (next != null) {
-            current = next;
-            list.Add(current.val);
-            next = current.next;
+        ListNode mergedList = new ListNode();
+
+        if (list1.val > list2.val) {
+            mergedList.val = list2.val;
+            list2 = list2.next;
+        } else {
+            mergedList.val = list1.val;
+            list1 = list1.next;
         }
 
-        // sort the list in an inverse order (Descending):
-        List<int> ordered = list.OrderByDescending(x => x).ToList();
-        
-        // make a new linked List:
-        if (ordered.Count == 0) return null; // Handle case where both lists were null
-        
-        ListNode head = new ListNode(ordered[ordered.Count - 1]);
-        ListNode prev = head;
-        ListNode newNode; 
-        
-        for (int i = ordered.Count - 2; i >= 0; --i) {
-            newNode = new ListNode(ordered[i]);
-            prev.next = newNode;
-            prev = newNode;
-        }
+        ListNode curr = mergedList;
 
-        // return the head of the list (largest number):
-        return head;
+        while (list1 != null || list2 != null) {
+            if (list1 == null) {
+                curr.next = new ListNode(list2.val);
+                list2 = list2.next;
+            } else if (list2 == null) {
+                curr.next = new ListNode(list1.val);
+                list1 = list1.next;
+            } else if (list1.val > list2.val) {
+                curr.next = new ListNode(list2.val);
+                list2 = list2.next;
+            } else {
+                curr.next = new ListNode(list1.val);
+                list1 = list1.next;
+            }
+            curr = curr.next;
+        }
+        return mergedList;
     }
 }
