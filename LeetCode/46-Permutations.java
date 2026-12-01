@@ -1,32 +1,34 @@
 class Solution {
-public:
-    vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> answers;
-        vector<int> prefix;
-        recursive_perm(nums, prefix, answers);
-        return answers;
-    }
+    private void rec(int[] nums, List<List<Integer>> ans,
+            int[] vis, ArrayList<Integer> curr) {
 
-private:
-    void recursive_perm(vector<int>& nums, vector<int> prefix, vector<vector<int>>& answers) {
-        // Base case: when nums is empty, store the permutation
-        if (nums.empty()) {
-            answers.push_back(prefix);
+        if (curr.size() == nums.length) {
+            if (!ans.contains(curr))
+                ans.add(new ArrayList<>(curr));
             return;
         }
-        
-        // Loop through all numbers
-        for (int i = 0; i < nums.size(); i++) {
-            int num = nums[i];
 
-            // Copy the nums vector and remove the current number
-            vector<int> remaining_nums = nums;
-            remaining_nums.erase(remaining_nums.begin() + i);
+        for (int i = 0; i < nums.length; i++) {
+            boolean cont = false;
+            for (int j = 0; j < nums.length; j++) {
+                if (vis[j] == i) { cont = true; break; }
+            }
+            if (cont) continue;
 
-            // Add num to the prefix and recurse
-            vector<int> new_prefix = prefix;
-            new_prefix.push_back(num);
-            recursive_perm(remaining_nums, new_prefix, answers);
+            // leave or take
+            curr.add(nums[i]);
+            vis[curr.size() - 1] = i;
+            rec(nums, ans, vis, curr);
+            vis[curr.size() - 1] = -1;
+            curr.remove(curr.size() - 1);
         }
     }
-};
+
+    public List<List<Integer>> permute(int[] nums) {
+        ArrayList<Integer> arrayList = new ArrayList<Integer>();
+        List<List<Integer>> ans = new ArrayList<>();
+        int[] vis = new int[nums.length]; Arrays.fill(vis, -1);
+        rec(nums, ans, vis, new ArrayList<>());
+        return ans;
+    }
+}
