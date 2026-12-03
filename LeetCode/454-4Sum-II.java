@@ -1,6 +1,5 @@
 
 class Solution {
-
     private void combinations(int[] nums1, int[] nums2, Map<Integer, Integer> mp) {
         for (int i = 0; i < nums1.length; i++) {
             for (int j = 0; j < nums2.length; j++) {
@@ -13,7 +12,6 @@ class Solution {
     public int fourSumCount(int[] nums1, int[] nums2, int[] nums3, int[] nums4) {
         Map<Integer, Integer> pair_sums1 = new HashMap<>();
         Map<Integer, Integer> pair_sums2 = new HashMap<>();
-
         combinations(nums1, nums2, pair_sums1);
         combinations(nums3, nums4, pair_sums2);
 
@@ -27,7 +25,6 @@ class Solution {
                 freq--;
             }
         }
-
         return count;
     }
 }
