@@ -1,24 +1,27 @@
 class Solution {
-private:
-    vector<string> combinations;
-    void generateParenthesis(int len, string str, int left_openings, int left_closings) {
-        if (str.length() == len) {
-            combinations.push_back(str);
+    public void genComb(int n, int usedOpens, int usedCloses,
+    StringBuilder curr, List<String> combinations) {
+        if (usedCloses > usedOpens) return;
+        if (usedOpens > n/2 || usedCloses > n/2) return;
+        if (usedOpens + usedCloses == n) {
+            combinations.add(curr.toString());
             return;
         }
 
-        if (left_openings > 0) {
-            generateParenthesis(len, (str + "("), left_openings - 1, left_closings);
-        }
+        // open
+        curr.append("(");
+        genComb(n, usedOpens + 1, usedCloses, curr, combinations);
+        curr.deleteCharAt(curr.length() - 1);
 
-        if (left_closings > 0 && left_openings < left_closings) {
-            generateParenthesis(len, (str + ")"), left_openings, left_closings - 1);
-        }
+        // close
+        curr.append(")");
+        genComb(n, usedOpens, usedCloses + 1, curr, combinations);
+        curr.deleteCharAt(curr.length() - 1);
     }
 
-public:
-    vector<string> generateParenthesis(int n) {
-        generateParenthesis((n * 2), "", n, n);
+    public List<String> generateParenthesis(int n) {
+        List<String> combinations = new ArrayList<String>();
+        genComb(2*n, 0, 0, new StringBuilder(""), combinations);
         return combinations;
     }
-};
+}
