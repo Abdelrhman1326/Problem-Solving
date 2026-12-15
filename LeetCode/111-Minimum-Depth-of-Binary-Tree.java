@@ -14,22 +14,21 @@
  * }
  */
 class Solution {
-    int min_depth = Integer.MAX_VALUE;
-
-    private void dfs(TreeNode node, int depth) {
+    private void dfs(TreeNode node, int currentDepth, int[] minimumDepth) {
         if (node == null) return;
         if (node.left == null && node.right == null) {
-            this.min_depth = Math.min(this.min_depth, depth);
+            minimumDepth[0] = Math.min(minimumDepth[0], currentDepth);
             return;
         }
 
-        dfs(node.left, depth + 1);
-        dfs(node.right, depth + 1);
+        dfs(node.left, currentDepth + 1, minimumDepth);
+        dfs(node.right, currentDepth + 1, minimumDepth);
     }
 
     public int minDepth(TreeNode root) {
         if (root == null) return 0;
-        dfs(root, 1);
-        return this.min_depth;
+        int[] minimumDepth = { Integer.MAX_VALUE };
+        dfs(root, 1, minimumDepth);
+        return minimumDepth[0];
     }
 }
