@@ -1,33 +1,37 @@
 /*
-// Definition for a Node. (Already provided)
-public class Node { ... }
+// Definition for a Node.
+class Node {
+    public int val;
+    public List<Node> neighbors;
+    public Node() {
+        val = 0;
+        neighbors = new ArrayList<Node>();
+    }
+    public Node(int _val) {
+        val = _val;
+        neighbors = new ArrayList<Node>();
+    }
+    public Node(int _val, ArrayList<Node> _neighbors) {
+        val = _val;
+        neighbors = _neighbors;
+    }
+}
 */
 
-public class Solution {
-    private Dictionary<Node, Node> visited = new Dictionary<Node, Node>();
-    private Node DFS(Node node) {
-        if (visited.ContainsKey(node)) {
-            return visited[node];
+class Solution {
+    private Map<Node, Node> clones = new HashMap<>();
+
+    public Node cloneGraph(Node node) {
+        if (node == null) return null;
+        if (clones.containsKey(node)) return clones.get(node);
+
+        ArrayList<Node> neighbors_copy = new ArrayList<>();
+        Node copy = new Node(node.val, neighbors_copy);
+        clones.put(node, copy);
+
+        for (Node child : node.neighbors) {
+            neighbors_copy.add(cloneGraph(child));
         }
-
-        Node clone = new Node(node.val);
-
-        visited.Add(node, clone);
-
-        foreach (Node neighbor in node.neighbors) {
-            Node clonedNeighbor = DFS(neighbor);
-            
-            clone.neighbors.Add(clonedNeighbor);
-        }
-
-        return clone;
-    }
-
-    public Node CloneGraph(Node node) {
-        if (node == null) {
-            return null;
-        }
-
-        return DFS(node);
+        return copy;
     }
 }
