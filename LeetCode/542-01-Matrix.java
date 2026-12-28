@@ -29,7 +29,7 @@ class Solution {
                 if (dis[r][c] != -1) continue; // already has distance
                 
                 dis[r][c] = dis[row][col] + 1;
-                queue.offer(new int[]{r, c}); // new source, maybe another 1 can reach 0 through another 1
+                queue.offer(new int[]{r, c}); // new source, maybe another 1 can reach 0 through another this 1
             }
         }
 
