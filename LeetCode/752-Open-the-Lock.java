@@ -10,8 +10,8 @@ class Solution {
 
         while (!queue.isEmpty()) {
             Pair<String, Integer> front = queue.poll();
-            String current_code = front.first;
-            Integer current_level = front.second;
+            String current_code = front.first();
+            Integer current_level = front.second();
 
             if (current_code.equals(target)) return current_level;
 
@@ -48,13 +48,5 @@ class Solution {
         return !visited.contains(current) && !Arrays.asList(deadends).contains(current);
     }
 
-    private static class Pair<T, U> {
-        T first;
-        U second;
-
-        Pair(T first, U second) {
-            this.first = first;
-            this.second = second;
-        }
-    }
+    private record Pair<T, U> (T first, U second) {}
 }
